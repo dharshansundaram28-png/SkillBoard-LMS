@@ -1,9 +1,9 @@
-import Course from "../models/Course.js";
-import User from "../models/user.js";
-import cloudinary from "../config/cloudinary.js";
+const Course = require("../models/Course.js");
+const User = require("../models/user.js");
+const cloudinary = require("../config/cloudinary.js");
 
 // GET /api/admin/courses?status=pending|approved|rejected
-export const getAllCoursesForAdmin = async (req, res, next) => {
+ const getAllCoursesForAdmin = async (req, res, next) => {
   try {
     const { status } = req.query;
     const filter = {};
@@ -22,7 +22,7 @@ export const getAllCoursesForAdmin = async (req, res, next) => {
 };
 
 // PATCH /api/admin/courses/:id/status
-export const updateCourseStatus = async (req, res, next) => {
+ const updateCourseStatus = async (req, res, next) => {
   try {
     const { status } = req.body;
     if (!["approved", "rejected", "pending"].includes(status)) {
@@ -45,7 +45,7 @@ export const updateCourseStatus = async (req, res, next) => {
 };
 
 // DELETE /api/admin/courses/:id
-export const deleteCourseByAdmin = async (req, res, next) => {
+ const deleteCourseByAdmin = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id);
     if (!course) {
@@ -65,7 +65,7 @@ export const deleteCourseByAdmin = async (req, res, next) => {
 };
 
 // GET /api/admin/stats
-export const getAdminStats = async (req, res, next) => {
+ const getAdminStats = async (req, res, next) => {
   try {
     const [totalUsers, totalCourses, pendingCourses, approvedCourses] =
       await Promise.all([
@@ -85,3 +85,8 @@ export const getAdminStats = async (req, res, next) => {
     next(err);
   }
 };
+
+module.exports = {  getAllCoursesForAdmin,
+  updateCourseStatus,
+  deleteCourseByAdmin,
+  getAdminStats, }

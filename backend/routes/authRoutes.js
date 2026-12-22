@@ -3,7 +3,7 @@ const {
   registerUser,
   loginUser,
   getMe,
-} = require("../contollers/authController");
+} = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();

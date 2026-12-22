@@ -2,6 +2,11 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "../components/ProtectedRoute";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
+import InstructorDashboard from "../pages/instructor/InstructorDashboard";
+import MyCourses from "../pages/instructor/MyCourses";
+import CreateCourse from "../pages/instructor/CreateCourse";
+import EditCourse from "../pages/instructor/EditCourse";
+import AdminDashboard from "../pages/admin/AdminDashboard";
 
 const AppRoutes = () => {
   return (
@@ -19,20 +24,46 @@ const AppRoutes = () => {
         }
       />
 
+      {/* Instructor routes */}
       <Route
         path="/instructor/dashboard"
         element={
           <ProtectedRoute allowedRoles={["instructor"]}>
-            <div className="p-8 text-xl">Instructor Dashboard</div>
+            <InstructorDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/instructor/courses"
+        element={
+          <ProtectedRoute allowedRoles={["instructor"]}>
+            <MyCourses />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/instructor/courses/new"
+        element={
+          <ProtectedRoute allowedRoles={["instructor"]}>
+            <CreateCourse />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/instructor/courses/:id/edit"
+        element={
+          <ProtectedRoute allowedRoles={["instructor"]}>
+            <EditCourse />
           </ProtectedRoute>
         }
       />
 
+      {/* Admin route */}
       <Route
         path="/admin/dashboard"
         element={
           <ProtectedRoute allowedRoles={["admin"]}>
-            <div className="p-8 text-xl">Admin Dashboard</div>
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />

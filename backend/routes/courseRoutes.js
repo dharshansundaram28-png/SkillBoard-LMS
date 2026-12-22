@@ -1,14 +1,15 @@
-import express from "express";
-import {
+const express = require("express");
+const {
   createCourse,
   getApprovedCourses,
   getMyCourses,
   getCourseById,
   updateCourse,
   deleteCourse,
-} from "../controllers/courseController.js";
-import { uploadThumbnail } from "../middleware/uploadMiddleware.js";
-import { protect, authorize } from "../middleware/authMiddleware.js";
+} = require("../controllers/courseController.js");
+const { uploadThumbnail } = require("../middleware/uploadMiddleware.js");
+const { protect } = require("../middleware/authMiddleware.js");
+const { authorize } = require("../middleware/roleMiddleware.js");
 
 const router = express.Router();
 
@@ -36,4 +37,4 @@ router.put(
 );
 router.delete("/:id", protect, authorize("instructor"), deleteCourse);
 
-export default router;
+module.exports = router;

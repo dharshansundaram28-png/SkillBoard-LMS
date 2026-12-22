@@ -1,5 +1,5 @@
-import Course from "../models/Course.js";
-import cloudinary from "../config/cloudinary.js";
+const Course = require("../models/Course.js");
+const cloudinary =  require("../config/cloudinary.js");
 
 const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
   new Promise((resolve, reject) => {
@@ -14,7 +14,7 @@ const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
   });
 
 // POST /api/courses (instructor)
-export const createCourse = async (req, res, next) => {
+ const createCourse = async (req, res, next) => {
   try {
     const { title, description, category, price } = req.body;
     let thumbnail = { url: "", publicId: "" };
@@ -43,12 +43,14 @@ export const createCourse = async (req, res, next) => {
 
     res.status(201).json(course);
   } catch (err) {
+    console.log(err.message);
+    
     next(err);
   }
 };
 
 // GET /api/courses (public / student -> approved only)
-export const getApprovedCourses = async (req, res, next) => {
+ const getApprovedCourses = async (req, res, next) => {
   try {
     const { search, category } = req.query;
     const filter = { status: "approved" };
@@ -71,7 +73,7 @@ export const getApprovedCourses = async (req, res, next) => {
 };
 
 // GET /api/courses/my (instructor -> own courses)
-export const getMyCourses = async (req, res, next) => {
+ const getMyCourses = async (req, res, next) => {
   try {
     const courses = await Course.find({ instructor: req.user._id }).sort({
       createdAt: -1,
@@ -83,7 +85,7 @@ export const getMyCourses = async (req, res, next) => {
 };
 
 // GET /api/courses/:id
-export const getCourseById = async (req, res, next) => {
+ const getCourseById = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id).populate(
       "instructor",
@@ -100,7 +102,7 @@ export const getCourseById = async (req, res, next) => {
 };
 
 // PUT /api/courses/:id (owner instructor only)
-export const updateCourse = async (req, res, next) => {
+ const updateCourse = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id);
     if (!course) {
@@ -144,7 +146,7 @@ export const updateCourse = async (req, res, next) => {
 };
 
 // DELETE /api/courses/:id (owner instructor only)
-export const deleteCourse = async (req, res, next) => {
+ const deleteCourse = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id);
     if (!course) {
@@ -167,3 +169,10 @@ export const deleteCourse = async (req, res, next) => {
     next(err);
   }
 };
+
+module.exports = { createCourse,
+  getApprovedCourses,
+  getMyCourses,
+  getCourseById,
+  updateCourse,
+  deleteCourse }
